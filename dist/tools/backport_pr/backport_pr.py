@@ -1,13 +1,18 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S pipx run
 
-# Copyright (C) 2018 Freie Universitat Berlin
-# Copyright (C) 2018 Inria
-#
-# This file is subject to the terms and conditions of the GNU Lesser
-# General Public License v2.1. See the file LICENSE in the top level
-# directory for more details.
-#
+# SPDX-FileCopyrightText: 2018 Freie Universitat Berlin
+# SPDX-FileCopyrightText: 2018 Inria
+# SPDX-License-Identifier: LGPL-2.1-only
+
 # @author   Koen Zandberg <koen@bergzand.net>
+
+# /// script
+# requires-python = ">=3.10"
+# dependencies = [
+#   "agithub==2.2.2",
+#   "GitPython==3.2.1",
+# ]
+# ///
 
 """Script used to backport PRs."""
 
@@ -137,19 +142,20 @@ def main():
         "-c",
         "--comment",
         action="store_true",
-        help="Put a comment with a reference under" "the original PR",
+        help="Put a comment with a reference under the original PR",
     )
     parser.add_argument(
         "-n",
         "--noop",
         action="store_true",
-        help="Limited noop mode, creates branch, but doesn't" "push and create the PR",
+        help="Limited no-op mode. Creates the branch, but does not push and "
+        "create the PR",
     )
     parser.add_argument(
         "-r",
         "--release-branch",
         type=str,
-        help="Base the backport on this branch, " "default is the latest",
+        help="Base the backport on this branch, default is the latest",
     )
     parser.add_argument(
         "--backport-branch-fmt",

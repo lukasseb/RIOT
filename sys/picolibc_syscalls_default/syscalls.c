@@ -1,9 +1,6 @@
 /*
- * Copyright (C) 2019 Koen Zandberg
- *
- * This file is subject to the terms and conditions of the GNU Lesser General
- * Public License v2.1. See the file LICENSE in the top level directory for more
- * details.
+ * SPDX-FileCopyrightText: 2019 Koen Zandberg
+ * SPDX-License-Identifier: LGPL-2.1-only
  */
 
 /**
@@ -480,7 +477,7 @@ int fcntl(int fd, int cmd, int arg)
  * @return the new seek location in the file on success
  * @return -1 on error, @c errno set to a constant from errno.h to indicate the error
  */
-off_t lseek(int fd, _off_t off, int whence)
+off_t lseek(int fd, off_t off, int whence)
 {
 #ifdef MODULE_VFS
     off_t res = vfs_lseek(fd, off, whence);

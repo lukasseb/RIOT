@@ -47,9 +47,23 @@ for LICENSE in ${LICENSES}; do
 done
 
 FILES=$(FILEREGEX='\.([sSch]|cpp)$' changed_files)
+NEW_FILES=$(FILEREGEX='\.([sSch]|cpp)$' DIFFFILTER='AC' changed_files)
 
 # categorize files
 for FILE in ${FILES}; do
+    EXCLUDED=0
+    while IFS= read -r EXCLUDED_FILE; do
+        # ignore comment lines
+        if [[ "${EXCLUDED_FILE}" =~ ^\s*"#" ]]; then
+            continue
+        fi
+        if [ "${FILE}" = "${EXCLUDED_FILE}" ]; then
+            EXCLUDED=1
+        fi
+    done < "${SCRIPTREALDIR}/excluded_files"
+    if [ "${EXCLUDED}" -eq 1 ]; then
+        continue
+    fi
     FAIL=1
     head -100 "${ROOT}/${FILE}" | sed -e 's/[\/\*'"${TAB_CHAR}"']/ /g' | \
         paste -sd' ' | sed -e 's/[[:space:]][[:space:]]*/ /g' > "${TMP}"
@@ -63,7 +77,10 @@ for FILE in ${FILES}; do
     if [ ${FAIL} = 1 ]; then
         echo "${FILE}" >> "${UNKNOWN}"
         echo "file has an unknown license header: '${FILE}'"
-        EXIT_CODE=${ERROR_EXIT_CODE}
+        # only fail the check for files added in this branch
+        if echo "${NEW_FILES}" | grep -qxF "${FILE}"; then
+            EXIT_CODE=${ERROR_EXIT_CODE}
+        fi
     fi
 done
 

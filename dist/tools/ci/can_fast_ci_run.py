@@ -22,7 +22,7 @@ REGEX_GIT_DIFF_SINGLE_FILE = re.compile(r"^[0-9-]+\s+[0-9-]+\s+(.*)$")
 OTHER_CLASSIFIERS = [
     [re.compile(r"^(Makefile.*|sys\/Makefile.*|drivers\/Makefile.*|makefiles\/.*)$"), "build-system"],
     [re.compile(r"^(drivers\/include\/.*|sys\/include\/.*)$"), "public-headers"],
-    [re.compile(r"^(Kconfig|kconfigs\/.*|pkg\/Kconfig|sys\/Kconfig|drivers\/Kconfig)$"), "kconfig"],
+    [re.compile(r"^(Kconfig|boards\/Kconfig|kconfigs\/.*|pkg\/Kconfig|sys\/Kconfig|drivers\/Kconfig)$"), "kconfig"],
     [re.compile(r"^(.*\.cff|doc\/.*|.*\.md|.*\.txt|VERSION)$"), "doc"],
     [re.compile(r"^(CODEOWNERS|\.mailmap|\.gitignore|\.gitattributes)$"), "git"],
     [re.compile(r"^\.github/.*$"), "github"],
@@ -31,7 +31,7 @@ OTHER_CLASSIFIERS = [
     [re.compile(r"^(dist\/.*|\.clang-format|\.clang-tidy|\.vscode/.*)$"), "tools"],
 ]
 
-REGEX_MODULE = re.compile(r"^(boards\/common|core|cpu|drivers|sys)\/")
+REGEX_MODULE = re.compile(r"^((boards\/common|core|cpu|drivers|sys)\/|boards\/[^\/]+$)")
 REGEX_PKG = re.compile(r"^pkg\/")
 REGEX_BOARD = re.compile(r"^boards\/")
 REGEX_APP = re.compile(r"^(bootloaders|examples|fuzzing|tests)\/")

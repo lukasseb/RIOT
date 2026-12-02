@@ -1,9 +1,6 @@
 /*
- * Copyright (C) 2019 Freie Universität Berlin
- *
- * This file is subject to the terms and conditions of the GNU Lesser
- * General Public License v2.1. See the file LICENSE in the top level
- * directory for more details.
+ * SPDX-FileCopyrightText: 2019 Freie Universität Berlin
+ * SPDX-License-Identifier: LGPL-2.1-only
  */
 
 #pragma once
@@ -38,9 +35,10 @@ __extension__
 #include <string.h>
 /* prevent cyclic dependency with newlib/picolibc's `sys/types.h` */
 #if (defined(MODULE_NEWLIB) || defined(MODULE_PICOLIBC)) && !defined(CPU_ESP8266)
-#include <sys/_timeval.h>
+#  include <sys/_types.h>
+#  include <sys/_timeval.h>
 #else
-#include <sys/time.h>
+#  include <sys/time.h>
 #endif
 
 #include "bitfield.h"

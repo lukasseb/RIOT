@@ -1,3 +1,5 @@
 FEATURES_REQUIRED += periph_xh3irq
-include $(RIOTCPU)/rp2350_common/Makefile.dep
+USEMODULE += cpu_common_rp2350
+USEMODULE += rp2350_riscv_periph
+
 include $(RIOTCPU)/riscv_common/Makefile.dep

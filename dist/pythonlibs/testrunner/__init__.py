@@ -1,11 +1,8 @@
-# Copyright (C) 2018-19 Freie Universität Berlin
-#               2017 Cenk Gündoğan <cenk.guendogan@haw-hamburg.de>
-#               2016 Kaspar Schleiser <kaspar@schleiser.de>
-#               2014 Martine Lenders <mlenders@inf.fu-berlin.de>
-#
-# This file is subject to the terms and conditions of the GNU Lesser
-# General Public License v2.1. See the file LICENSE in the top level
-# directory for more details.
+# SPDX-FileCopyrightText: 2018-2019 Freie Universität Berlin
+# SPDX-FileCopyrightText: 2017 Cenk Gündoğan <cenk.guendogan@haw-hamburg.de>
+# SPDX-FileCopyrightText: 2016 Kaspar Schleiser <kaspar@schleiser.de>
+# SPDX-FileCopyrightText: 2014 Martine Lenders <mlenders@inf.fu-berlin.de>
+# SPDX-License-Identifier: LGPL-2.1-only
 
 import os
 import sys
@@ -13,6 +10,7 @@ from functools import partial
 from traceback import print_tb
 import pexpect
 
+from .spawn import flush_child   # noqa, F401 expose to users
 from .spawn import find_exc_origin, setup_child, teardown_child
 from .unittest import PexpectTestCase   # noqa, F401 expose to users
 from .utils import test_utils_interactive_sync # noqa, F401 expose to users
